@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarErdos644.amplification",
+    "PalomarErdos644.rank_padding",
+    "PalomarErdos644.tendsto_fixed_positive",
+    "PalomarErdos644.tendsto_growing",
+    "PalomarErdos644.tendsto_unrestricted_conditional"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

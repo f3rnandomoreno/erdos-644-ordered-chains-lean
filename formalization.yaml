@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: "Amplification along ordered chains"
+  description: >-
+    A finite uniform family shifted within at most w ordered chains in which
+    every subfamily of at most r edges has a transversal of size at most two
+    can be amplified from rank k to rank Lk with a transversal loss controlled
+    by r and w. Rank padding preserves the transversal number. For r ≥ 3 the
+    normalized chain-restricted maximum converges to a positive limit at every
+    fixed positive budget. Every diverging sublinear budget has the same limit,
+    given by the supremum of the fixed-budget limits. The unrestricted limit
+    for finite families follows if near-extremal shifted families exist along
+    diverging ranks with a sublinear chain budget.
+  authors: ["Fernando Moreno Ruiz"]
+  responsible_maintainers: ["Fernando Moreno Ruiz"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C65"]
+sources:
+  - title: "Amplification along ordered chains"
+    authors: ["Fernando Moreno Ruiz"]
+    type: paper
+    id: "https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/8fe246f3ae9f563ec87a366e42da72de3b3115da/amplification/amplification.pdf"
+    location: "Theorem 1, Lemma 2, Theorem 3 and Corollary 4"
+    relationship: formalizes
+    note: >-
+      The manuscript was produced with AI assistance. Its external assessment
+      is recorded under submission 6oagei in Erdős Problem a Day.
+  - title: "Block-profile convergence for Erdős Problem 644"
+    type: other
+    id: "https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_644/block_profile_convergence.md"
+    relationship: background
+    note: "The manuscript cites this convergence argument for complete block profiles as a predecessor."
+  - title: "Erdős Problem 644"
+    type: other
+    id: "https://www.erdosproblems.com/644"
+    relationship: background
+    note: "The compared results concern ordered-chain restrictions and a conditional consequence for finite families."
+related_formalizations:
+  - id: "https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/8fe246f3ae9f563ec87a366e42da72de3b3115da/amplification/Prefixes.lean"
+    relationship: builds-on
+    note: >-
+      Earlier prefix-rounding development, included as a Lean module here. The
+      candidate contains the substantive 12-module development and its Solution.
+status:
+  scope: >-
+    Local Lean checks audit 154 declarations in the 12 development modules.
+    Five candidate results cover amplification, rank padding, fixed-budget
+    positive convergence, diverging sublinear-budget convergence and the
+    conditional unrestricted corollary for finite families. The five Challenge
+    placeholders are deliberate. Proposition 5 is outside this scope. Both
+    original questions remain open in this account. Official Palomar preflight
+    is pending.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2 Sol High", "Codex"]
+      tool_setup: >-
+        Assisted the Lean proof development and staged checks. Codex prepared
+        the module-system conversion, the independent Challenge, the Solution
+        interface and the local package.
+  notes: "The pinned manuscript was produced with AI assistance."
+review:
+  status: "agent-reviewed; local Lean machine checks; official Palomar preflight pending"
+  notes: >-
+    The external assessment at https://erdosproblemaday.com/submission/6oagei
+    concerns the manuscript. The Lean development and candidate have local
+    machine checks. Human peer review of the Lean formalization is unclaimed.
+fidelity:
+  divergences: >-
+    The manuscript's finite families and edges are Finsets. Removing repeated
+    occurrences from a list of selected edges preserves its hitting condition
+    and can only reduce its cardinality. Chain labels are Fin w with zero-based
+    positions and finite lengths, permitting empty chains to model at most w
+    chains. A finite hitting set can be intersected with the ground set without
+    losing any hit. The amplification inequality uses signed integer arithmetic.
+    Extremal values are filtered through [0, 2k], which contains every realized
+    value for r >= 3 and k > 0. Unrestricted families drop shifting and the
+    chain budget but remain finite. The bridge to the arbitrary Set-of-Finset
+    domain of Formal Conjectures is outside the verified Lean scope.
+alignment:
+  namespace: PalomarErdos644
+  statements:
+    - source: "Theorem 1"
+      lean: PalomarErdos644.amplification
+      note: "For each admissible H and each positive integer L with the stated threshold on tau(H), gives an admissible G of rank L*k within the same budget and with the signed lower bound."
+    - source: "Lemma 2"
+      lean: PalomarErdos644.rank_padding
+      note: "For every K >= q, preserves the transversal number at rank K. The proof uses no r >= 3 assumption."
+    - source: "Theorem 3, fixed budget"
+      lean: PalomarErdos644.tendsto_fixed_positive
+      note: "For r >= 3 and each w > 0, the normalized maximum converges to its positive lower limit."
+    - source: "Theorem 3, growing budget"
+      lean: PalomarErdos644.tendsto_growing
+      note: "For each budget function positive at positive ranks, diverging and sublinear, gives the supremum of the fixed positive-budget limits."
+    - source: "Corollary 4"
+      lean: PalomarErdos644.tendsto_unrestricted_conditional
+      note: "The sequence of near-extremal admissible families, diverging ranks and sublinear chain budget are hypotheses. The conclusion concerns the finite unrestricted maximum."
